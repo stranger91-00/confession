@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Surprise 💗</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Georgia", serif;
+            background: linear-gradient(135deg, #ffd1e3, #ff9fc5, #ffe6f0);
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        h1 {
+            color: #c2185b;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        p {
+            color: #8e2450;
+            font-size: 16px;
+        }
+        /* HEART */
+        .heart {
+            width: 250px;
+            height: 250px;
+            position: relative;
+            margin: 40px auto;
+            transform: rotate(-45deg);
+            background: #ff4f91;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(190, 20, 90, .35);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: #ff4f91;
+            border-radius: 50%;
+        }
+        .heart::before {
+            top: -125px;
+            left: 0;
+        }
+        .heart::after {
+            left: 125px;
+            top: 0;
+        }
+        /* QR */
+        #qrcode {
+            position: relative;
+            z-index: 10;
+            transform: rotate(45deg);
+            background: white;
+            padding: 13px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.2);
+        }
+        #qrcode img,
+        #qrcode canvas {
+            width: 150px !important;
+            height: 150px !important;
+        }
+        .scan {
+            margin-top: 15px;
+            color: white;
+            font-weight: bold;
+            font-size: 15px;
+            text-shadow: 0 2px 5px #b51c5d;
+        }
+        /* FLOATING FLOWERS / HEARTS */
+        .floating {
+            position: fixed;
+            bottom: -50px;
+            animation: floatUp linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        .small {
+            font-size: 25px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>💌 A Little Surprise For You 💌</h1>
+    <p>Scan the heart...</p>
+    <div class="heart">
+        <div id="qrcode"></div>
+    </div>
+    <div class="scan">
+        💗 Scan Me 💗
+    </div>
+</div>
+<script>
+    /*
+       IMPORTANT:
+       Replace this with the PUBLIC URL of your love-letter.html
+    */
+    const LOVE_LETTER_URL =
+        "https://YOUR-WEBSITE.com/love-letter.html";
+    new QRCode(document.getElementById("qrcode"), {
+        text: LOVE_LETTER_URL,
+        width: 150,
+        height: 150,
+        colorDark: "#d81b60",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+    });
+    // Floating flowers and hearts
+    const symbols = [
+        "🌸", "🌹", "🌷", "🌺",
+        "💗", "💖", "💕", "💐", "❤️"
+    ];
+    function createFloating() {
+        const element = document.createElement("div");
+        element.className = "floating small";
+        element.innerHTML =
+            symbols[Math.floor(Math.random() * symbols.length)];
+        element.style.left =
+            Math.random() * 100 + "vw";
+        element.style.animationDuration =
+            (5 + Math.random() * 7) + "s";
+        element.style.fontSize =
+            (18 + Math.random() * 25) + "px";
+        document.body.appendChild(element);
+        setTimeout(() => {
+            element.remove();
+        }, 12000);
+    }
+    setInterval(createFloating, 350);
+</script>
+</body>
+</html>
+
